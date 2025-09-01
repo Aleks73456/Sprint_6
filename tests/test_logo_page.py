@@ -8,17 +8,18 @@ class TestOrder:
     @classmethod
     def setup_class(cls):
         cls.driver = webdriver.Firefox()
-        cls.driver.get('https://qa-scooter.praktikum-services.ru')
 
     
-    def test_logo_scooter(self):
+    def test_logo_scooter(self,base_url):
+        self.driver.get(base_url)
         logo_page = LogoPage(self.driver)
         logo_page.click_logo_scooter()
         main_page= logo_page.check_main_page()
         assert  main_page.is_displayed()
 
 
-    def test_logo_yandex(self):
+    def test_logo_yandex(self,base_url):
+        self.driver.get(base_url)
         logo_page = LogoPage(self.driver)
         logo_page.click_logo_yandex()
         dzen_page= logo_page.check_dzen_page()

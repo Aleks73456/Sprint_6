@@ -20,10 +20,11 @@ class TestQuestions:
     @classmethod
     def setup_class(cls):
         cls.driver = webdriver.Firefox()
-        cls.driver.get('https://qa-scooter.praktikum-services.ru')
+        
 
     @pytest.mark.parametrize('index, expected_text',enumerate(expected_answers))
-    def test_question(self, index, expected_text):
+    def test_question(self, index, expected_text,base_url):
+        self.driver.get(base_url)
         questions_page = QuestionsPage(self.driver) 
         questions_page.click_button_question(index)
         time.sleep(2)
